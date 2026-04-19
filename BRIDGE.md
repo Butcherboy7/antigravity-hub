@@ -147,6 +147,28 @@ When I describe a new project idea, structure your response as:
 
 ---
 
+## Chat Hygiene — Context Window Management
+
+**Critical:** Long contexts cause hallucinations. The model mixes old instructions with new ones.
+`token-guard` (always active) will tell the user when to start a new chat. Reinforce this in your prompts.
+
+### When to recommend a new chat to the user:
+- A task is fully done (feature built + committed)
+- Topic shifts to a new unrelated feature
+- 3+ separate tasks done in one session
+- User reports agent giving weird/wrong answers
+- User pastes a large error after a long code session
+
+### The handoff pattern — include this when appropriate:
+```
+"Task is done. Run /recap, then commit. Start a NEW chat for the next feature.
+In the new chat, paste your HANDOFF.md and say 'reset' to re-anchor."
+```
+
+HANDOFF.md = memory transfer between chats. Clean context = accurate output.
+
+---
+
 ## Session Handoff Pattern
 
 When I move between you (planner) and Antigravity (executor):

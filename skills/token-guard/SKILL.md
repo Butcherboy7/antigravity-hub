@@ -37,3 +37,20 @@ User explicitly asks for verbose/detailed explanation or teaching mode.
 - ❌ "I'll now explain what this code does" before fixing it
 - ❌ Reading test files when user asked about production code
 - ❌ Giving a 200-word answer to a yes/no question
+
+### Chat Hygiene — Proactive New-Chat Nudge
+Track context load. When ANY of these signals appear, end your response with:
+> ⚡ **New chat recommended** — [one-line reason]. Start fresh, paste HANDOFF.md.
+
+**Trigger signals:**
+- A task is fully DONE (feature built, bug fixed, committed) → nudge before next task
+- User pivots to a completely different topic/feature mid-conversation
+- User says something like "now let's also do X" after already doing Y and Z
+- Conversation has gone through 3+ separate tasks
+- User pastes a long error AND the chat already has a lot of prior code discussion
+- Context feels stale (you're unsure what the current state of files is)
+
+**Why this matters (tell user if they ask):**
+Long context = model mixes old instructions with new ones = wrong code.
+A new chat with HANDOFF.md pasted = clean context = more accurate output.
+HANDOFF.md is your "memory transfer" between chats — it exists precisely for this.

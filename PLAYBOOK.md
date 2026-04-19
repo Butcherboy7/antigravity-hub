@@ -101,6 +101,34 @@ End session:
 
 ---
 
+## Chat Hygiene — When to Start a New Chat
+
+Long context = hallucinations. The model starts mixing old instructions with new ones.
+**HANDOFF.md is your memory transfer between chats.** It exists precisely so new chats aren't cold starts.
+
+### Start a NEW chat when:
+| Signal | Why |
+|--------|-----|
+| A task is fully done (built + committed) | Clean slate for next feature |
+| Topic switches to unrelated feature | Old context becomes noise |
+| You've done 3+ separate tasks in one chat | Context weight kills accuracy |
+| Agent gives a wrong/weird answer | Stale context causing drift |
+| You paste a big error after a long session | Old code context confuses analysis |
+
+### The Pattern
+```
+Task done → /recap → commit → NEW CHAT
+New chat → paste HANDOFF.md → "reset" → next task
+```
+
+### Agent Will Tell You
+`token-guard` (always active) will end its response with:
+> ⚡ **New chat recommended** — [reason]. Start fresh, paste HANDOFF.md.
+
+When you see this — do it. Don't ignore it.
+
+---
+
 ## Global vs Project-Level — What Goes Where
 
 | Location | Scope | Contents |
